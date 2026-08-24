@@ -1,0 +1,10 @@
+const header = document.querySelector('.site-header');
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('nav');
+toggle?.addEventListener('click', () => { const open = toggle.classList.toggle('open'); nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); });
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 20));
+document.querySelectorAll('.menu-tabs button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.menu-tabs button,.menu-panel').forEach(el => el.classList.remove('active')); button.classList.add('active'); document.getElementById(button.dataset.menu).classList.add('active'); }));
+const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('show'); observer.unobserve(entry.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.getElementById('reservation-form').addEventListener('submit', e => { e.preventDefault(); e.currentTarget.querySelector('.form-message').textContent = 'Ευχαριστούμε! Θα επικοινωνήσουμε μαζί σας σύντομα για επιβεβαίωση.'; e.currentTarget.reset(); });
